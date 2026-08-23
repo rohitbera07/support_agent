@@ -1,27 +1,4 @@
-"""
-Retrieval layer.
 
-Design choice: lexical retrieval (BM25) instead of embeddings.
-Why: this sandbox/CI environment cannot reach Hugging Face / S3 to download an
-embedding model, and the corpus is tiny (14 docs, ~53 chunks). BM25 is a
-zero-dependency, fully deterministic choice for a corpus this size -- which
-also happens to make the evaluation suite's "required_sources" assertions
-reproducible run-to-run. See README "Known limitations" for what we'd swap in
-for a larger, fuzzier corpus (a real embedding index + hybrid search).
-
-On top of BM25 we apply:
-  1. Audience filtering (only "customer" docs are candidates for citation;
-     "internal" docs like 13-support-escalation.md are never retrieved as
-     citable content -- their rules are baked into the system prompt instead).
-  2. Authority-aware re-ranking: active + official chunks are boosted over
-     superseded or draft/non-authoritative chunks, so a legacy or scratch doc
-     never outranks current policy on lexical score alone.
-  3. Conflict detection: a small explicit rule for the one deliberately-
-     seeded genuine conflict in this corpus (Breeze Tumbler dishwasher
-     instructions, docs 11 vs 12). Generic cross-document contradiction
-     detection is an open research problem; we special-case the known
-     conflict rather than pretend a keyword heuristic generalizes.
-"""
 from __future__ import annotations
 
 import re

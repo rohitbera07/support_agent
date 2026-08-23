@@ -2,10 +2,7 @@
 Basic structured observability.
 
 Writes one JSON line per turn to a log file (and optionally stdout in debug
-mode) containing: the user message, relevant history length, retrieved
-chunks + scores, tool calls + sanitized results, the final answer, and any
-handoff/error flags. Never logs secrets (API keys are never part of the
-trace object built in agent.py).
+mode) containing
 """
 from __future__ import annotations
 

@@ -151,7 +151,6 @@ I added a separate check for injection-style phrasing such as `"migration note"`
 
 ## Demo
 
-Add a short GIF/video here before submitting.
 
 ```bash
 python cli.py --once "How long do I have to return an unused backpack?"
