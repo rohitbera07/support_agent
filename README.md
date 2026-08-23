@@ -2,6 +2,7 @@
 
 RAG-based support agent for Aster & Row. Answers policy questions with citations, looks up order status through a sanitized tool call, keeps context across turns, and avoids making things up or leaking internal data.
 
+## Demo Video link : https://drive.google.com/file/d/1hJqFjlEElnvE35m2FURa2fFcy4HdfV8r/view?usp=drive_link
 ## Setup
 
 ```bash
@@ -181,5 +182,3 @@ python -m evaluation.run_eval
 └── tests/
     └── test_core.py
 ```
-#   s u p p o r t _ a g e n t  
- 
