@@ -26,7 +26,7 @@ No API key? It still runs. The project falls back to a mock LLM so you can test 
 
 ## Environment variables
 
-See `.env.example`.
+See `.env.example`
 
 ```env
 GROQ_API_KEY=
